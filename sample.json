@@ -1,0 +1,9 @@
+{
+  "lesson": "Browser Storage and Web APIs",
+  "topic": "Fetch API",
+  "student": {
+    "name": "Alex",
+    "level": "Beginner"
+  },
+  "message": "JavaScript loaded this data from a local JSON file."
+}

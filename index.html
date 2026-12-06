@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Browser Features - Live Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Page title and a short description of the browser features in this demo. -->
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">BEGINNER JAVASCRIPT PRACTICAL</p>
+      <h1>Browser Storage &amp; Web Platform Features</h1>
+      <p class="hero-copy">A hands-on classroom project. Try each button and observe how the browser responds.</p>
+      <div class="hero-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Web APIs</span></div>
+    </div>
+  </header>
+
+  <!-- Links that jump to the matching demo sections below. -->
+  <nav class="top-nav" aria-label="Page navigation">
+    <a href="#intro">Introduction</a><a href="#cookies">Cookies</a><a href="#local">Local Storage</a><a href="#session">Session Storage</a><a href="#json">JSON</a><a href="#history">History</a><a href="#location">Location</a><a href="#navigator">Navigator</a><a href="#geo">Geolocation</a><a href="#clipboard">Clipboard</a><a href="#webapis">Web APIs</a><a href="#persistence">Persistence</a>
+  </nav>
+
+  <!-- Main content: each section introduces and demonstrates a browser feature. -->
+  <main class="container">
+    <!-- Introduces browser storage and lists the skills practised on this page. -->
+    <section class="intro-grid" id="intro">
+      <article class="card intro-card">
+        <span class="number">01</span>
+        <h2>What is browser storage?</h2>
+        <p>Browser storage lets a website keep information in the visitor's browser. For example, a website can remember a theme, a name, or a shopping cart.</p>
+        <div class="notice"><strong>Remember:</strong> Browser storage is saved on the user's device. It is not the same as saving information in a website's server database.</div>
+      </article>
+      <article class="card">
+        <h3>What you will practise</h3>
+        <ul class="check-list">
+          <li>Save, read and remove browser data</li>
+          <li>Convert JavaScript objects to JSON</li>
+          <li>Move through demo history entries</li>
+          <li>Read information about the current page and browser</li>
+          <li>Try location and clipboard permissions</li>
+          <li>Load a local JSON file with Fetch</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Demonstrates how to create, read, and delete a browser cookie. -->
+    <section class="card" id="cookies">
+      <div class="section-heading"><span class="number">02</span><div><p class="eyebrow">SMALL PIECES OF WEBSITE DATA</p><h2>Cookies</h2></div></div>
+      <p>A cookie is a small piece of text that a website asks the browser to store. Cookies can be sent automatically with matching website requests.</p>
+      <div class="demo-box">
+        <label for="cookieValue">Cookie value</label>
+        <input id="cookieValue" type="text" value="Hello from my first cookie">
+        <div class="button-row"><button id="setCookieBtn">Set cookie</button><button class="secondary" id="readCookieBtn">Read cookie</button><button class="danger" id="deleteCookieBtn">Delete cookie</button></div>
+        <div class="output" id="cookieOutput" aria-live="polite">No action yet. Click “Set cookie”.</div>
+      </div>
+      <pre><code>document.cookie = "student=Alex; max-age=604800; path=/";
+console.log(document.cookie);</code></pre>
+      <p class="small-note">Teaching note: JavaScript cannot read cookies marked <code>HttpOnly</code>. Real websites should use suitable security settings and HTTPS.</p>
+    </section>
+
+    <!-- Demonstrates saving, reading, and removing persistent Local Storage data. -->
+    <section class="card" id="local">
+      <div class="section-heading"><span class="number">03</span><div><p class="eyebrow">SAVE DATA IN THIS BROWSER</p><h2>Local Storage</h2></div></div>
+      <p>Local Storage keeps data after the browser is closed and opened again, until the data is removed or browser data is cleared.</p>
+      <div class="demo-box">
+        <label for="localKey">Key (name of the saved item)</label><input id="localKey" value="studentName" type="text">
+        <label for="localValue">Value</label><input id="localValue" value="Alex" type="text">
+        <div class="button-row"><button id="saveLocalBtn">Save to Local Storage</button><button class="secondary" id="readLocalBtn">Read value</button><button class="danger" id="removeLocalBtn">Remove this key</button><button class="danger outline" id="clearLocalBtn">Clear all demo data</button></div>
+        <div class="output" id="localOutput" aria-live="polite">Your saved Local Storage item will appear here.</div>
+      </div>
+      <pre><code>localStorage.setItem("studentName", "Alex");
+const name = localStorage.getItem("studentName");
+localStorage.removeItem("studentName");</code></pre>
+    </section>
+
+    <!-- Demonstrates temporary data kept for the current tab's session. -->
+    <section class="card" id="session">
+      <div class="section-heading"><span class="number">04</span><div><p class="eyebrow">TEMPORARY TAB SESSION DATA</p><h2>Session Storage</h2></div></div>
+      <p>Session Storage works like Local Storage, but its data belongs to the current tab's page session. It normally disappears when that tab is closed.</p>
+      <div class="demo-box">
+        <label for="sessionValue">Text to save in this tab</label><input id="sessionValue" type="text" value="I belong to this tab">
+        <div class="button-row"><button id="saveSessionBtn">Save session data</button><button class="secondary" id="readSessionBtn">Read session data</button><button class="danger" id="removeSessionBtn">Remove session data</button></div>
+        <div class="output" id="sessionOutput" aria-live="polite">Try saving a value, then refresh the page.</div>
+      </div>
+      <pre><code>sessionStorage.setItem("message", "Hello tab");
+const message = sessionStorage.getItem("message");</code></pre>
+      <p class="small-note">Try: save the text, refresh this page, and read it again. Then close this tab and open the page in a new tab.</p>
+    </section>
+
+    <!-- Uses a simple profile form to practise saving and retrieving values. -->
+    <section class="card" id="store-retrieve">
+      <div class="section-heading"><span class="number">05</span><div><p class="eyebrow">PRACTISE THE BASIC STEPS</p><h2>Storing and retrieving data</h2></div></div>
+      <p>This small profile example combines an HTML form with JavaScript and Local Storage.</p>
+      <div class="demo-box">
+        <label for="profileName">Your name</label><input id="profileName" type="text" placeholder="Enter your name">
+        <label for="profileCourse">Your course</label><input id="profileCourse" type="text" placeholder="Example: JavaScript">
+        <div class="button-row"><button id="saveProfileBtn">Save my profile</button><button class="secondary" id="loadProfileBtn">Load saved profile</button><button class="danger" id="deleteProfileBtn">Delete profile</button></div>
+        <div class="output" id="profileOutput" aria-live="polite">Your profile will be shown here.</div>
+      </div>
+      <pre><code>// Save
+localStorage.setItem("profileName", nameInput.value);
+
+// Retrieve
+const savedName = localStorage.getItem("profileName");</code></pre>
+    </section>
+
+    <!-- Shows how JSON converts an object to text for storage and back again. -->
+    <section class="card" id="json">
+      <div class="section-heading"><span class="number">06</span><div><p class="eyebrow">OBJECTS AND TEXT DATA</p><h2>JSON with browser storage</h2></div></div>
+      <p>Browser Storage saves strings. <code>JSON.stringify()</code> converts a JavaScript object into text, and <code>JSON.parse()</code> converts that text back into an object.</p>
+      <div class="demo-box">
+        <label for="jsonName">Student name</label><input id="jsonName" value="Alex" type="text">
+        <label for="jsonAge">Student age</label><input id="jsonAge" type="number" value="21" min="1">
+        <div class="button-row"><button id="jsonSaveBtn">Create object and save JSON</button><button class="secondary" id="jsonReadBtn">Read JSON and rebuild object</button></div>
+        <div class="output code-output" id="jsonOutput" aria-live="polite">The JSON text and restored object will appear here.</div>
+      </div>
+      <pre><code>const student = { name: "Alex", age: 21 };
+const text = JSON.stringify(student);
+localStorage.setItem("student", text);
+
+const savedText = localStorage.getItem("student");
+const restoredStudent = JSON.parse(savedText);</code></pre>
+    </section>
+
+    <!-- Compares how Local Storage and Session Storage behave. -->
+    <section class="card" id="comparison">
+      <div class="section-heading"><span class="number">07</span><div><p class="eyebrow">COMPARE THE TWO STORAGE TYPES</p><h2>Local Storage vs Session Storage</h2></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Feature</th><th>Local Storage</th><th>Session Storage</th></tr></thead><tbody>
+        <tr><td>How long?</td><td>Until removed or browser data is cleared</td><td>Usually until the tab's page session ends</td></tr>
+        <tr><td>After refresh?</td><td>Data remains</td><td>Data remains</td></tr>
+        <tr><td>After closing the tab?</td><td>Data remains</td><td>Normally removed</td></tr>
+        <tr><td>Typical use</td><td>Remembering a theme or preferences</td><td>Temporary form or tab data</td></tr>
+      </tbody></table></div>
+      <p class="small-note">Both are generally limited to the same website origin. Do not store passwords or sensitive secrets in either one.</p>
+    </section>
+
+    <!-- Demonstrates adding demo states to browser history and moving between them. -->
+    <section class="card" id="history">
+      <div class="section-heading"><span class="number">08</span><div><p class="eyebrow">MOVE THROUGH PAGE STATES</p><h2>Browser History API</h2></div></div>
+      <p>The History API lets a website add a page state to the current tab's session history and move backward or forward. It does not let a website read the user's complete browser history.</p>
+      <div class="demo-box">
+        <div class="history-state" id="historyState">Current demo state: Home</div>
+        <div class="button-row"><button id="pushHistoryBtn">Add a demo history step</button><button class="secondary" id="backHistoryBtn">Go back</button><button class="secondary" id="forwardHistoryBtn">Go forward</button></div>
+        <div class="output" id="historyOutput" aria-live="polite">Click “Add a demo history step” a few times, then try Back and Forward.</div>
+      </div>
+      <pre><code>history.pushState({ page: "step1" }, "", "?step=1");
+history.back();
+history.forward();</code></pre>
+    </section>
+
+    <!-- Displays information about the current page URL and lets it be reloaded. -->
+    <section class="card" id="location">
+      <div class="section-heading"><span class="number">09</span><div><p class="eyebrow">INFORMATION ABOUT THIS PAGE'S URL</p><h2>Location object</h2></div></div>
+      <p>The <code>location</code> object gives information about the current page address (URL). It can also be used to navigate or reload a page.</p>
+      <div class="demo-box">
+        <div class="output data-output" id="locationOutput">Loading URL information...</div>
+        <div class="button-row"><button id="changeHashBtn">Change URL hash</button><button class="secondary" id="reloadBtn">Reload this page</button></div>
+      </div>
+      <pre><code>console.log(location.href);
+console.log(location.hostname);
+console.log(location.pathname);
+console.log(location.protocol);</code></pre>
+    </section>
+
+    <!-- Displays information provided by the browser's Navigator object. -->
+    <section class="card" id="navigator">
+      <div class="section-heading"><span class="number">10</span><div><p class="eyebrow">INFORMATION ABOUT THE BROWSER</p><h2>Navigator object</h2></div></div>
+      <p>The <code>navigator</code> object provides information and access to browser features. For example, it can report the browser language and whether the browser currently reports a network connection.</p>
+      <div class="demo-box">
+        <div class="output data-output" id="navigatorOutput">Loading browser information...</div>
+        <p class="small-note">The online status is only a hint. “Online” does not guarantee that a website or the internet is reachable.</p>
+      </div>
+      <pre><code>console.log(navigator.language);
+console.log(navigator.onLine);
+console.log(navigator.userAgent);</code></pre>
+    </section>
+
+    <!-- Requests permission to show the device's location using the Geolocation API. -->
+    <section class="card" id="geo">
+      <div class="section-heading"><span class="number">11</span><div><p class="eyebrow">ASK THE BROWSER FOR LOCATION</p><h2>Geolocation API</h2></div></div>
+      <p>The Geolocation API can ask the user for permission to access the device's approximate or precise location. For this demo, the browser will ask before sharing it.</p>
+      <div class="demo-box">
+        <button id="getLocationBtn">Get my location</button>
+        <div class="output" id="geoOutput" aria-live="polite">Your location has not been requested.</div>
+      </div>
+      <pre><code>navigator.geolocation.getCurrentPosition(
+  (position) =&gt; {
+    console.log(position.coords.latitude);
+    console.log(position.coords.longitude);
+  },
+  (error) =&gt; console.log(error.message)
+);</code></pre>
+      <p class="small-note">Location access normally requires HTTPS or localhost and the user's permission. You can deny the request; the demo will still work.</p>
+    </section>
+
+    <!-- Demonstrates copying text with the browser Clipboard API. -->
+    <section class="card" id="clipboard">
+      <div class="section-heading"><span class="number">12</span><div><p class="eyebrow">COPY TEXT USING THE BROWSER</p><h2>Clipboard API</h2></div></div>
+      <p>The Clipboard API allows a website to copy text to the clipboard, usually after the user clicks a button.</p>
+      <div class="demo-box">
+        <label for="clipboardText">Text to copy</label><input id="clipboardText" value="I am learning JavaScript Browser APIs!" type="text">
+        <div class="button-row"><button id="copyBtn">Copy text</button></div>
+        <div class="output" id="clipboardOutput" aria-live="polite">Click Copy, then paste into a text editor to test it.</div>
+      </div>
+      <pre><code>await navigator.clipboard.writeText("Hello!");</code></pre>
+      <p class="small-note">Clipboard access normally requires HTTPS or localhost and may require a user action or permission.</p>
+    </section>
+
+    <!-- Demonstrates three browser APIs: DOM updates, timers, and fetching JSON. -->
+    <section class="card" id="webapis">
+      <div class="section-heading"><span class="number">13</span><div><p class="eyebrow">BROWSER FEATURES JAVASCRIPT CAN USE</p><h2>Web APIs</h2></div></div>
+      <p>A Web API is a set of browser-provided tools that JavaScript can use. The examples below demonstrate the DOM API, Timer API and Fetch API.</p>
+      <div class="demo-box">
+        <h3>DOM API: change a web page</h3>
+        <p id="domDemoText" class="dom-demo">This text is controlled by JavaScript.</p>
+        <button id="domChangeBtn">Change the text</button>
+        <hr>
+        <h3>Timer API: start and stop a counter</h3>
+        <div class="timer-number" id="timerValue">0</div>
+        <div class="button-row"><button id="startTimerBtn">Start counter</button><button class="secondary" id="stopTimerBtn">Stop counter</button><button class="danger" id="resetTimerBtn">Reset</button></div>
+        <hr>
+        <h3>Fetch API: read a local JSON file</h3>
+        <button id="fetchBtn">Load sample.json</button>
+        <div class="output code-output" id="fetchOutput" aria-live="polite">Click the button to load the sample file.</div>
+      </div>
+      <pre><code>// DOM API
+ document.getElementById("message").textContent = "Hello!";
+
+// Timer API
+setInterval(() =&gt; console.log("One second"), 1000);
+
+// Fetch API
+const response = await fetch("sample.json");
+const data = await response.json();</code></pre>
+    </section>
+
+    <!-- Uses Local Storage to keep a task list after the page is refreshed. -->
+    <section class="card" id="persistence">
+      <div class="section-heading"><span class="number">14</span><div><p class="eyebrow">KEEP USEFUL DATA BETWEEN VISITS</p><h2>Client-side data persistence</h2></div></div>
+      <p>Client-side persistence means keeping useful information in the browser so it can still be available later. This simple task list uses Local Storage to remember tasks after a refresh.</p>
+      <div class="demo-box">
+        <label for="taskInput">New task</label><input id="taskInput" type="text" placeholder="Example: Practise JavaScript">
+        <div class="button-row"><button id="addTaskBtn">Add task</button><button class="danger" id="clearTasksBtn">Delete all tasks</button></div>
+        <ul class="task-list" id="taskList"></ul>
+        <div class="output" id="taskOutput" aria-live="polite">Add a task. Refresh the page to see that it is remembered.</div>
+      </div>
+      <pre><code>const tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+tasks.push("Practise JavaScript");
+localStorage.setItem("tasks", JSON.stringify(tasks));</code></pre>
+      <p class="small-note">Other browser technologies include IndexedDB for larger structured data and the Cache API for request/response caching. Server databases are different: they store data on a server.</p>
+    </section>
+
+    <!-- Summarizes hands-on challenges for practising the demos. -->
+    <section class="card final-card">
+      <p class="eyebrow">CLASSROOM CHALLENGE</p>
+      <h2>Try these before your presentation ends</h2>
+      <ol>
+        <li>Save a name in Local Storage and refresh the page.</li>
+        <li>Save a message in Session Storage and refresh the page.</li>
+        <li>Close this tab, reopen the project, and compare the two storage types.</li>
+        <li>Add three History API steps, then go Back and Forward.</li>
+        <li>Try the location and clipboard demos, choosing whether to grant permission.</li>
+        <li>Add a task, refresh the page, and show that it remains.</li>
+      </ol>
+      <p class="small-note">Safety reminder: never store passwords, secret keys or sensitive personal information in Local Storage or Session Storage.</p>
+    </section>
+    <!-- Credits the project and points to the local-server instructions. -->
+    <footer>Made for beginner JavaScript practice · Run through localhost using the instructions in README.md</footer>
+  </main>
+  <!-- Loads the JavaScript that powers the interactive demos. -->
+  <script src="script.js"></script>
+</body>
+</html>
